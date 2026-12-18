@@ -33,7 +33,9 @@ export default function MyListPage() {
               />
             </div>
             <div className="p-4">
-              <h2 className="text-xl font-semibold mb-2 text-black">{movie.title}</h2>
+              <h2 className="text-xl font-semibold mb-2 text-black">
+                {movie.title}
+              </h2>
               <p className="text-gray-600 text-sm mb-2">
                 Rating: {movie.rating}/10
               </p>

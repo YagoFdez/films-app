@@ -1,22 +1,32 @@
-import { Movie, MovieResponse} from '@/app/types';
+import { Movie, MovieResponse } from '@/app/types';
 import Image from 'next/image';
 import { getPopularFilms, searchMovies } from '@/app/lib/api';
 import { useQuery } from '@tanstack/react-query';
 import { useFilmStore } from '@/app/store/movieStore';
 import { useState } from 'react';
 
-
 export const MoviesList = () => {
   const { searchQuery, setSelectedMovie } = useFilmStore();
   const [page, setPage] = useState(1);
 
-  const { data: moviesData, isLoading, error } = useQuery<MovieResponse, Error>({
+  const {
+    data: moviesData,
+    isLoading,
+    error,
+  } = useQuery<MovieResponse, Error>({
     queryKey: ['movies', searchQuery, page],
-    queryFn: () => searchQuery ? searchMovies(searchQuery, page) : getPopularFilms(page),
+    queryFn: () =>
+      searchQuery ? searchMovies(searchQuery, page) : getPopularFilms(page),
   });
 
-  if (isLoading) return <div className="text-center py-8 text-gray-600">Loading...</div>;
-  if (error) return <div className="text-center py-8 text-red-600">An error occurred: {error.message}</div>;
+  if (isLoading)
+    return <div className="text-center py-8 text-gray-600">Loading...</div>;
+  if (error)
+    return (
+      <div className="text-center py-8 text-red-600">
+        An error occurred: {error.message}
+      </div>
+    );
 
   const handlePageChange = (newPage: number) => setPage(newPage);
 
@@ -37,13 +47,19 @@ export const MoviesList = () => {
                   objectFit="cover"
                   alt={`Poster of ${movie.title}`}
                   className="rounded-t-lg"
-                  aria-label='film poster'
+                  aria-label="film poster"
                 />
               </div>
               <div className="p-4">
-                <h2 className="text-xl font-semibold mb-2 text-gray-800 line-clamp-1">{movie.title}</h2>
-                <p className="text-gray-600 text-sm mb-2">{movie.release_date}</p>
-                <p className="text-gray-700 text-sm line-clamp-3">{movie.overview}</p>
+                <h2 className="text-xl font-semibold mb-2 text-gray-800 line-clamp-1">
+                  {movie.title}
+                </h2>
+                <p className="text-gray-600 text-sm mb-2">
+                  {movie.release_date}
+                </p>
+                <p className="text-gray-700 text-sm line-clamp-3">
+                  {movie.overview}
+                </p>
               </div>
             </div>
           ))}

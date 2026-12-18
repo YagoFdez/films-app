@@ -11,9 +11,9 @@ export interface MovieRated extends Movie {
 }
 
 export interface MovieResponse {
-    results: Movie[];
-    total_pages: number;
-  }
+  results: Movie[];
+  total_pages: number;
+}
 
 export interface MovieState {
   movies: Movie[];
